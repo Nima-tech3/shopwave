@@ -1,0 +1,27 @@
+{% extends 'parent/base.html' %}
+
+{% block title %}Contact Form{% endblock %}
+
+{% block content %}
+
+<div class="contact-container">
+    <div class="contact-card">
+
+        <h1>Contact Us</h1>
+
+        <p class="contact-description">
+            Have a question? Send us a message!
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Confirm</button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,6 +1,7 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse, Http404
-from . models import Product
+from . models import *
+from .forms import ContactForm
 from django.core.paginator import Paginator
 
 # Create your views here.
@@ -29,3 +30,20 @@ def product_detail(request, id):
         }
     
     return render(request, 'store/detail.html', context)
+
+def contact_view(request):
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            contact_obj = ContactMessage.objects.create()
+            cd = form.cleaned_data
+            contact_obj.name = cd['name']
+            contact_obj.email = cd['email']
+            contact_obj.phone = cd['phone']
+            contact_obj.subject = cd['subject']
+            contact_obj.message = cd['message']
+            contact_obj.save()
+            return redirect("store:contact-us")
+    else:
+        form = ContactForm()
+    return render(request, "forms/contact.html", {'form':form})

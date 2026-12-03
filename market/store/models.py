@@ -62,3 +62,17 @@ class Product(models.Model):
     def get_absolute_url(self):
         return reverse("store:product_detail", args=[self.id])
     
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=100, verbose_name="Name")
+    email = models.EmailField()
+    phone = models.CharField(max_length=20, verbose_name="Phone Number")
+    subject = models.CharField(max_length=150, verbose_name="Subject")
+    message = models.TextField(verbose_name="Message")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    # class Meta:
+    #     versbose_name = "Contact us"
+    #     versbose_name_plural = "Contact us"
+
+    def __str__(self):
+        return self.subject
