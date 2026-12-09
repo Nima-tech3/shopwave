@@ -16,25 +16,52 @@
         <form method="POST">
             {% csrf_token %}
             Name :
-            <input type="text" name="name" required>
+            <input type="text" name="name" required 
+                {% if form.name.value %} value="{{ form.name.value}}" {% endif %}">
+            
             <br>
             Email : 
-            <input type="email" name="email" required>
+            <input type="email" name="email" required
+                {% if form.email.value %} value="{{ form.email.value}}" {% endif %}>
+            
             <br>
             Phone : 
-            <input type="text" name="phone" required>
+            <input type="text" name="phone" required
+                {% if form.phone.value %} value="{{ form.phone.value}}" {% endif %}>
+            
             <br>
             <select name="subject">
-                <option value="support">Support</option>
-                <option value="criticism">Criticism</option>
-                <option value="question">Question</option>
+                <option value="support" 
+                    {% if form.subject.value == "support"%} selected {% endif %}>Support</option>
+                <option value="criticism"
+                    {% if form.subject.value == "criticism"%} selected {% endif %}>Criticism</option>
+                <option value="question"
+                    {% if form.subject.value == "question"%} selected {% endif %}>Question</option>
             </select>
             <br>
+
             Message : 
-            <textarea name="message"></textarea>
+            <textarea name="message">
+                {% if form.message.value %}{{ form.message.value }}{% endif %}</textarea>
             <br>
             <button type="submit">Confirm</button>
         </form>
+        <br>
+        {% if form.errors %}
+            Please correct the below Errors!
+            <br>
+            {% for field in form %}
+                {% if field.errors %}
+                    {% for error in field.errors %}
+                        {{ field.label }} : {{ error }}
+                    {% endfor %}
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        {% if form.noe_field_errors %}
+            {{ form.noe_field_errors }}
+        {% endif %}
 
     </div>
 </div>
