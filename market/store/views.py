@@ -43,7 +43,7 @@ def contact_view(request):
             contact_obj.subject = cd['subject']
             contact_obj.message = cd['message']
             contact_obj.save()
-            return redirect("store:contact-us")
+            return redirect("store:index")
     else:
         form = ContactForm()
     return render(request, "forms/contact.html", {'form':form})
