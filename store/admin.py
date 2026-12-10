@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Product
+from .models import *
 
 # Register your models here.
 @admin.register(Category)
@@ -17,4 +17,7 @@ class ProductAdmin(admin.ModelAdmin):
     date_hierarchy = 'created'
     prepopulated_fields = {"slug": ['name']}
     list_editable = ['status', 'price']
-    
+
+@admin.register(ContactMessage)
+class ContactAdmin(admin.ModelAdmin):
+    list_display = ['name', 'subject', 'phone']

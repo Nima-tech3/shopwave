@@ -2,34 +2,49 @@
 <div class="pagination-container">
     <div class="pagination">
 
+        <!-- Previous button -->
         {% if page.has_previous %}
-            <a href="?page={{ page.previous_page_number }}" class="page-btn">
+            <a href="?page={{ page.previous_page_number }}"
+               class="page-btn prev">
                 Previous
             </a>
         {% else %}
             <span class="page-btn disabled">Previous</span>
         {% endif %}
 
+        <!-- Page numbers -->
         <div class="page-numbers">
 
-            <a href="?page=1"
-               class="page-number {% if page.number == 1 %}active{% endif %}">
-                1
-            </a>
+            {% for num in page.paginator.page_range %}
 
-            {% if page.paginator.num_pages > 1 %}
-                <span class="dots">...</span>
+                {% if page.number == num %}
+                    <span class="page-number active">
+                        {{ num }}
+                    </span>
 
-                <a href="?page={{ page.paginator.num_pages }}"
-                   class="page-number {% if page.number == page.paginator.num_pages %}active{% endif %}">
-                    {{ page.paginator.num_pages }}
-                </a>
-            {% endif %}
+                {% elif num == 1 or num == page.paginator.num_pages %}
+                    <a href="?page={{ num }}" class="page-number">
+                        {{ num }}
+                    </a>
+
+                {% elif num >= page.number|add:"-1" and num <= page.number|add:"1" %}
+                    <a href="?page={{ num }}" class="page-number">
+                        {{ num }}
+                    </a>
+
+                {% elif num == page.number|add:"-2" or num == page.number|add:"2" %}
+                    <span class="dots">...</span>
+
+                {% endif %}
+
+            {% endfor %}
 
         </div>
 
+        <!-- Next button -->
         {% if page.has_next %}
-            <a href="?page={{ page.next_page_number }}" class="page-btn">
+            <a href="?page={{ page.next_page_number }}"
+               class="page-btn next">
                 Next
             </a>
         {% else %}

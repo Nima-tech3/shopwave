@@ -1,16 +1,32 @@
+
 {% extends 'parent/base.html' %}
-{% block title %} products list{% endblock  %}
+
+{% block title %}Products List{% endblock %}
+
 {% block content %}
-<h1>products</h1>
-<ol style="--length: {{ products.count }}" role="list">
-    {% for product in products%}
+
+<h1>Products</h1>
+
+<ol style="--length: {{ products.paginator.count }}" role="list">
+
+    {% for product in products %}
         <li style="--i: {{ forloop.counter }}">
-        <h3>
-        <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
-        </h3>
-        <p>{{ product.description | truncatewords:5}}</p>
+
+            <h3>
+                <a href="{{ product.get_absolute_url }}">
+                    {{ product.name }}
+                </a>
+            </h3>
+
+            <p>{{ product.description|truncatewords:5 }}</p>
+
         </li>
+    {% empty %}
+        <p>No products available.</p>
     {% endfor %}
+
 </ol>
-    {% include "partials/pagination.html" with page=page_obj%}
-{% endblock  %}
+
+{% include "partials/pagination.html" with page=products %}
+
+{% endblock %}
