@@ -1,0 +1,71 @@
+
+{% extends 'parent/base.html' %}
+
+{% block title %}{{ page_title }} | ShopWave{% endblock %}
+
+{% block content %}
+
+<main class="form-container">
+
+    <div class="review-form-card">
+
+        <a href="{% url 'store:product_detail' product.id %}"
+           class="back-link">
+            &larr; Back to product
+        </a>
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="form-description">
+            Share your honest experience with
+            <strong>{{ product.name }}</strong>.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="{{ form.rating.id_for_label }}">
+                    Your Rating
+                </label>
+
+                {{ form.rating }}
+
+                {% for error in form.rating.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="{{ form.comment.id_for_label }}">
+                    Your Review
+                </label>
+
+                {{ form.comment }}
+
+                {% for error in form.comment.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn-primary submit-btn">
+                Submit Review
+            </button>
+
+        </form>
+
+    </div>
+
+</main>
+
+{% endblock %}

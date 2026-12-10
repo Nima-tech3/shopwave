@@ -1,6 +1,7 @@
 from django import forms
 import re
 import unicodedata
+from .models import Review
 
 BAD_WORDS = [
     'fuck',
@@ -67,3 +68,34 @@ class ContactForm(forms.Form):
             )
 
         return message
+
+
+class ReviewForm(forms.ModelForm):
+
+    class Meta:
+        model = Review
+        fields = ["rating", "comment"]
+
+        widgets = {
+            "rating": forms.Select(
+                choices=[
+                    (5, "★★★★★ - Excellent"),
+                    (4, "★★★★☆ - Very Good"),
+                    (3, "★★★☆☆ - Good"),
+                    (2, "★★☆☆☆ - Fair"),
+                    (1, "★☆☆☆☆ - Poor"),
+                ],
+                attrs={
+                    "class": "form-select",
+                }
+            ),
+
+            "comment": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Share your experience...",
+                    "rows": 4,
+                    "maxlength": 1000,
+                }
+            ),
+        }

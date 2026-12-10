@@ -21,3 +21,23 @@ class ProductAdmin(admin.ModelAdmin):
 @admin.register(ContactMessage)
 class ContactAdmin(admin.ModelAdmin):
     list_display = ['name', 'subject', 'phone']
+
+
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+    list_display = (
+        "product",
+        "user",
+        "rating",
+        "is_approved",
+        "created_at"
+    )
+
+    list_filter = ("rating", "is_approved")
+    search_fields = (
+        "product_name",
+        "user_username",
+        "comment"
+    )
+
+    list_editable = ["is_approved"]

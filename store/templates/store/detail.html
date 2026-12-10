@@ -1,7 +1,7 @@
 
 {% extends 'parent/base.html' %}
 
-{% block title %}{{ product.name }} | Product Detail{% endblock %}
+{% block title %}{{ product.name }} | ShopWave{% endblock %}
 
 {% block content %}
 
@@ -15,7 +15,7 @@
         </div>
 
         <div class="product-price">
-            {{ product.price }}
+            ${{ product.price }}
         </div>
 
         <div class="product-description">
@@ -34,8 +34,141 @@
 
     </div>
 
+    <!-- Customer Reviews -->
+
+    <section class="reviews-section">
+
+        <div class="reviews-heading">
+            <div>
+                <span class="product-label">CUSTOMER FEEDBACK</span>
+                <h2>Customer Reviews</h2>
+                <p>See what customers think about this product.</p>
+            </div>
+
+            {% if user.is_authenticated %}
+
+                {% if user_review %}
+                    <a href="{% url 'store:edit_review' user_review.id %}"
+                       class="review-button">
+                        Edit Your Review
+                    </a>
+                {% else %}
+                    <a href="{% url 'store:create_review' product.id %}"
+                       class="review-button">
+                        Write a Review
+                    </a>
+                {% endif %}
+
+            {% else %}
+                <a href="{% url 'login' %}" class="review-button">
+                    Login to Review
+                </a>
+            {% endif %}
+        </div>
+
+        <!-- Average Rating -->
+
+        <div class="rating-overview">
+
+            <div class="rating-number">
+                {{ average_rating|floatformat:1 }}
+            </div>
+
+            <div class="rating-details">
+
+                <div class="rating-stars">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= average_rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <p>{{ total_reviews }} customer reviews</p>
+
+            </div>
+
+        </div>
+
+        <!-- Django Messages -->
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="review-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Reviews List -->
+
+        <div class="reviews-list">
+
+            {% for review in reviews %}
+
+                <article class="review-card">
+
+                    <div class="review-card-header">
+
+                        <div>
+                            <h3>{{ review.user.username }}</h3>
+
+                            <span class="review-date">
+                                {{ review.created_at|date:"F d, Y" }}
+                            </span>
+                        </div>
+
+                        <div class="rating-stars">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= review.rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                    <p class="review-comment">
+                        {{ review.comment|linebreaksbr }}
+                    </p>
+
+                    {% if request.user == review.user %}
+
+                        <div class="review-actions">
+
+                            <a href="{% url 'store:edit_review' review.id %}">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'store:delete_review' review.id %}"
+                               class="delete-review">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-reviews">
+                    <span>☆</span>
+                    <h3>No reviews yet</h3>
+                    <p>Be the first to review this product!</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
 </div>
 
 {% endblock %}
-
-

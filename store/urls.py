@@ -4,9 +4,37 @@ from . import views
 app_name = "store"
 
 urlpatterns = [
-    path('', views.index, name='index'),
-    path('products/', views.product_list, name='product_list'),
-    path('products/<int:id>', views.product_detail, name='product_detail'),
-    path('contact-us', views.contact_view, name='contact-us'),
-]
+    path("", views.index, name="index"),
 
+    path("products/", views.product_list, name="product_list"),
+
+    # Product detail page
+    path(
+        "products/<int:id>/",
+        views.product_reviews,
+        name="product_detail"
+    ),
+
+    # Create a product reviews
+    path(
+        "products/<int:id>/review/",
+        views.create_review,
+        name="create_review"
+    ),
+
+    # Edit a review
+    path(
+        "reviews/<int:review_id>/edit/",
+        views.edit_review,
+        name="edit_review"
+    ),
+
+    # Delete a review
+    path(
+        "reviews/<int:review_id>/delete/",
+        views.delete_review,
+        name="delete_review"
+    ),
+
+    path("contact-us", views.contact_view, name="contact-us"),
+]
