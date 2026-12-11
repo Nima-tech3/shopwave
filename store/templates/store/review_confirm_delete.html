@@ -1,0 +1,35 @@
+
+{% extends 'parent/base.html' %}
+
+{% block title %}Delete Review | ShopWave{% endblock %}
+
+{% block content %}
+
+<main class="form-container">
+    <div class="review-form-card">
+
+        <h1>Delete Your Review</h1>
+
+        <p>
+            Are you sure you want to delete your review
+            for <strong>{{ review.product.name }}</strong>?
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="btn-primary">
+                Yes, Delete Review
+            </button>
+        </form>
+
+        <a href="{% url 'store:product_detail' review.product.id %}"
+           class="back-link">
+            Cancel
+        </a>
+
+    </div>
+</main>
+
+{% endblock %}
+

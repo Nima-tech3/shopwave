@@ -7,7 +7,7 @@ from django.db.models import Avg, Count
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from .forms import ReviewForm
-
+from django.contrib.auth import authenticate, login, logout
 
 
 
@@ -144,7 +144,6 @@ def create_review(request, id):
                 "store:product_detail",
                 id=product.id
             )
-
     else:
         form = ReviewForm()
 
@@ -182,7 +181,7 @@ def edit_review(request, review_id):
             )
 
             return redirect(
-                "product_detail",
+                "store:product_detail",
                 id=review.product.id
             )
 
@@ -200,6 +199,7 @@ def edit_review(request, review_id):
     )
 
 
+
 @login_required
 def delete_review(request, review_id):
     review = get_object_or_404(
@@ -208,7 +208,7 @@ def delete_review(request, review_id):
         user=request.user
     )
 
-    product_slug = review.product.slug
+    product_id = review.product.id
 
     if request.method == "POST":
         review.delete()
@@ -219,8 +219,8 @@ def delete_review(request, review_id):
         )
 
         return redirect(
-            "product_detail",
-            id=product_slug
+            "store:product_detail",
+            id=product_id
         )
 
     return render(
@@ -228,3 +228,33 @@ def delete_review(request, review_id):
         "store/review_confirm_delete.html",
         {"review": review}
     )
+
+
+def customer_login(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            if user.is_active and not user.is_staff:
+                login(request, user)
+                return redirect("store:product_list")
+
+            messages.error(request, "Please use a customer account.")
+
+        else:
+            messages.error(request, "Invalid username or password.")
+
+    return render(request, "store/login.html")
+
+
+@login_required
+def customer_logout(request):
+    logout(request)
+    return redirect("store:login")

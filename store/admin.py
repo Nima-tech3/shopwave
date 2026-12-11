@@ -33,7 +33,7 @@ class ReviewAdmin(admin.ModelAdmin):
         "created_at"
     )
 
-    list_filter = ("rating", "is_approved")
+    list_filter = ("is_approved", "rating", "created_at")
     search_fields = (
         "product_name",
         "user_username",

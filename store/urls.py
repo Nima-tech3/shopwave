@@ -37,4 +37,6 @@ urlpatterns = [
     ),
 
     path("contact-us", views.contact_view, name="contact-us"),
+    path("login/", views.customer_login, name="login"),
+    path("logout/", views.customer_logout, name="logout"),
 ]

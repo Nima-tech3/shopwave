@@ -101,7 +101,7 @@ class Review(models.Model):
 
     comment = models.TextField(max_length=1000)
 
-    is_approved = models.BooleanField(default=True)
+    is_approved = models.BooleanField(default=False)
 
     created_at = models.DateTimeField(auto_now_add=True)
 

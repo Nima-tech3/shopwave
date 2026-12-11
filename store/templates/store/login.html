@@ -1,0 +1,44 @@
+ 
+{% extends "parent/base.html" %}
+
+{% block title %}Customer Login | ShopWave{% endblock %}
+
+{% block content %}
+<main class="form-container">
+    <div class="review-form-card">
+        <h1>Customer Login</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                name="username"
+                id="username"
+                class="form-control"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                name="password"
+                id="password"
+                class="form-control"
+                required
+            >
+
+            <button type="submit" class="btn-primary">
+                Login
+            </button>
+        </form>
+    </div>
+</main>
+{% endblock %}
