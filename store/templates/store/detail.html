@@ -28,20 +28,25 @@
             <p>{{ product.created }}</p>
         </div>
 
-        <a href="javascript:history.back()" class="back-button">
+        <a href="{% url 'store:product_list' %}" class="btn-primary">
             &larr; Back
         </a>
 
     </div>
 
-    <!-- Customer Reviews -->
+    {% with reviews.count as total_reviews %}
 
     <section class="reviews-section">
 
         <div class="reviews-heading">
             <div>
                 <span class="product-label">CUSTOMER FEEDBACK</span>
-                <h2>Customer Reviews</h2>
+
+                <h2>
+                    {{ total_reviews }} Customer
+                    {{ total_reviews|pluralize:"Review,Reviews" }}
+                </h2>
+
                 <p>See what customers think about this product.</p>
             </div>
 
@@ -86,13 +91,14 @@
                     {% endfor %}
                 </div>
 
-                <p>{{ total_reviews }} customer reviews</p>
+                <p>
+                    {{ total_reviews }} Customer
+                    {{ total_reviews|pluralize:"Review,Reviews" }}
+                </p>
 
             </div>
 
         </div>
-
-        <!-- Django Messages -->
 
         {% if messages %}
             {% for message in messages %}
@@ -168,6 +174,8 @@
         </div>
 
     </section>
+
+    {% endwith %}
 
 </div>
 

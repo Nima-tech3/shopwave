@@ -40,8 +40,10 @@ def product_list(request):
 
 def product_detail(request, id):
     product = get_object_or_404(Product.available_products, id=id)
+    reviews = product.reviews.filter(is_approved=True)
     context = {
             'product': product,
+            'reviews': reviews
         }
     
     return render(request, 'store/detail.html', context)
@@ -137,7 +139,7 @@ def create_review(request, id):
 
             messages.success(
                 request,
-                "Your review has been submitted!"
+                "Your review has been submitted and is waiting for admin approval!"
             )
 
             return redirect(
@@ -147,14 +149,16 @@ def create_review(request, id):
     else:
         form = ReviewForm()
 
+    context = {
+        "form": form,
+        "product": product,
+        "page_title": "Write a Review",
+    }
+
     return render(
         request,
         "store/review_form.html",
-        {
-            "form": form,
-            "product": product,
-            "page_title": "Write a Review",
-        }
+        context
     )
 
 
@@ -188,14 +192,16 @@ def edit_review(request, review_id):
     else:
         form = ReviewForm(instance=review)
 
-    return render(
-        request,
-        "store/review_form.html",
-        {
+    context = {
             "form": form,
             "product": review.product,
             "page_title": "Edit Your Review",
-        }
+    }
+
+    return render(
+        request,
+        "store/review_form.html",
+        context
     )
 
 
