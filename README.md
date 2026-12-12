@@ -200,6 +200,6 @@ No license has currently been specified for this repository.
 
 ---
 
-\<p align="center">   \<b>ShopWave — Making Online Shopping Simpler. 🛍️\</b> \</p>
+ShopWave — Making Online Shopping Simpler. 🛍️
 
-\<p align="center">   ⭐ If you find this project interesting, consider giving it a star! \</p>
+⭐ If you find this project interesting, consider giving it a star!
