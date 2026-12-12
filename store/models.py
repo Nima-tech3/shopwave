@@ -3,6 +3,7 @@ from django.conf import settings
 from django.urls import reverse
 from django.core.validators import MinValueValidator, MaxValueValidator
 
+
 # Manager 
 class CreatedManager(models.Manager):
     def get_queryset(self):

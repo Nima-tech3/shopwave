@@ -1,0 +1,9 @@
+{% extends 'parent/base.html' %}
+{% load store_tags %}
+{% block title %}Products List{% endblock %}
+{% block content %}
+    <h2>Statistics</h2>
+    <p>Products count: {% total_products %}</p>
+    <p>Reviews count: {% total_reviews %}</p>
+    <p>Last review date: {% last_product_date %}</p>
+{% endblock %}
