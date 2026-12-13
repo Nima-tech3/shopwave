@@ -1,5 +1,6 @@
 from django import template
 from ..models import Product, Review
+from django.db.models import Count, Q
 
 register = template.Library()
 
@@ -15,3 +16,16 @@ def total_reviews():
 @register.simple_tag
 def last_product_date():
     return Product.available_products.last().created
+
+@register.simple_tag
+def get_popular_products():
+    return Product.objects.filter(
+        status='available'
+    ).annotate(
+        review_count=Count(
+            'reviews',
+            filter=Q(reviews__is_approved=True)
+        )
+    ).filter(
+        review_count__gt=0
+    ).order_by('-review_count')

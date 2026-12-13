@@ -1077,3 +1077,278 @@ textarea.form-control {
         align-items: flex-start;
     }
 }
+
+
+.home-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 55px auto;
+}
+
+
+
+.home-hero {
+    min-height: 340px;
+    padding: 55px;
+    background: #20243b;
+    color: white;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-label {
+    color: #b6a4ff;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.home-hero h1 {
+    color: #ffffff;
+    font-size: clamp(35px, 5vw, 55px);
+    width: 100%;
+    max-width: 650px;
+    max-height: none;
+    height: auto;
+    line-height: 1.2;
+    margin: 20px 0;
+    white-space: normal;
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+.home-hero p {
+    color: #c3c6d3;
+    max-width: 420px;
+    line-height: 1.7;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 22px;
+    background: #a895f5;
+    color: #20243b;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.hero-button:hover {
+    background: white;
+}
+
+.hero-decoration {
+    width: 220px;
+    height: 220px;
+    border: 2px solid #625b8b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-15deg);
+}
+
+.hero-decoration span {
+    font-size: 75px;
+    font-weight: 900;
+    color: #b6a4ff;
+}
+
+
+
+.home-section-heading {
+    margin-bottom: 28px;
+}
+
+.home-section-heading > span {
+    color: #8975d5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.home-section-heading h2 {
+    color: #20243b;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.home-section-heading p {
+    color: #858b9b;
+}
+
+
+.statistics-section {
+    margin: 75px 0;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.stat-card {
+    padding: 27px;
+    background: #f5f3fc;
+    border: 1px solid #e9e4f8;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(32, 36, 59, 0.08);
+}
+
+.stat-icon {
+    color: #907bdc;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.stat-card p {
+    color: #77758d;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+.stat-card h3 {
+    color: #252943;
+    font-size: 30px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.stat-card .date-stat {
+    font-size: 19px;
+}
+
+.stat-card small {
+    color: #9696a5;
+}
+
+
+
+.popular-products {
+    margin: 75px 0;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    padding: 28px;
+    background: white;
+    border: 1px solid #e9e9ef;
+    border-radius: 16px;
+    transition: 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: #a895f5;
+    box-shadow: 0 12px 30px rgba(32, 36, 59, 0.09);
+}
+
+.popular-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    color: #7965c5;
+    background: #f0edfc;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.product-card h3 {
+    color: #252943;
+    font-size: 21px;
+    margin: 23px 0 15px;
+}
+
+.product-card-price {
+    color: #8670d1;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.product-review-count {
+    color: #9995a8;
+    font-size: 13px;
+    margin: 15px 0 25px;
+}
+
+.product-card a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #252943;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.product-card a:hover {
+    background: #8670d1;
+}
+
+.empty-products {
+    padding: 35px;
+    background: #f5f3fc;
+    border-radius: 12px;
+    color: #77758d;
+}
+
+
+@media (max-width: 800px) {
+    .statistics-grid,
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-decoration {
+        width: 150px;
+        height: 150px;
+    }
+
+    .hero-decoration span {
+        font-size: 50px;
+    }
+}
+
+@media (max-width: 550px) {
+    .home-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .home-hero {
+        padding: 35px 25px;
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+
+    .statistics-grid,
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-section-heading h2 {
+        font-size: 25px;
+    }
+}

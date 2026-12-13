@@ -1,9 +1,108 @@
 {% extends 'parent/base.html' %}
 {% load store_tags %}
-{% block title %}Products List{% endblock %}
+
+{% block title %}ShopWave | Home{% endblock %}
+
 {% block content %}
-    <h2>Statistics</h2>
-    <p>Products count: {% total_products %}</p>
-    <p>Reviews count: {% total_reviews %}</p>
-    <p>Last review date: {% last_product_date %}</p>
+
+<div class="home-container">
+
+    <section class="home-hero">
+        <div>
+            <span class="hero-label">WELCOME TO SHOPWAVE</span>
+            <br>
+            <h1>Discover Your<br>Next Favorite.</h1>
+            <br>
+            <p>Explore our collection and discover what other customers love.</p>
+            <a href="{% url 'store:product_list' %}" class="hero-button">
+                Explore Collection →
+            </a>
+        </div>
+        <div class="hero-decoration">
+            <span>SW</span>
+        </div>
+    </section>
+
+    <section class="statistics-section">
+
+        <div class="home-section-heading">
+            <span>BY THE NUMBERS</span>
+            <h2>Our Store at a Glance</h2>
+        </div>
+
+        <div class="statistics-grid">
+
+            <div class="stat-card">
+                <span class="stat-icon">01</span>
+                <p>Products</p>
+                <h3>{% total_products %}</h3>
+                <small>Products in our catalog</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">02</span>
+                <p>Reviews</p>
+                <h3>{% total_reviews %}</h3>
+                <small>Customer feedback</small>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">03</span>
+                <p>Latest Addition</p>
+                <h3 class="date-stat">{% last_product_date %}</h3>
+                <small>Last product added</small>
+            </div>
+
+        </div>
+    </section>
+
+    {% get_popular_products as popular_products %}
+
+    <section class="popular-products">
+
+        <div class="home-section-heading">
+            <span>CUSTOMER FAVORITES</span>
+            <h2>Most Popular Products</h2>
+            <p>The products receiving the most customer reviews.</p>
+        </div>
+
+        <div class="products-grid">
+
+            {% for product in popular_products %}
+
+                <article class="product-card">
+
+                    <span class="popular-badge">POPULAR</span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <div class="product-card-price">
+                        ${{ product.price }}
+                    </div>
+
+                    <p class="product-review-count">
+                        ★ {{ product.review_count }}
+                        {{ product.review_count|pluralize:"Review,Reviews" }}
+                    </p>
+
+                    <a href="{% url 'store:product_detail' product.id %}">
+                        View Product <span>→</span>
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-products">
+                    <h3>No popular products yet</h3>
+                    <p>Customer favorites will appear here.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+</div>
+
 {% endblock %}
