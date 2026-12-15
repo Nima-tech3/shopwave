@@ -1,6 +1,8 @@
 from django import template
 from ..models import Product, Review
 from django.db.models import Count, Q
+from markdown import markdown
+from django.utils.safestring import mark_safe
 
 register = template.Library()
 
@@ -29,3 +31,9 @@ def get_popular_products():
     ).filter(
         review_count__gt=0
     ).order_by('-review_count')
+
+@register.filter(name="markdown")
+def to_markdown(text):
+    return mark_safe(markdown(text))
+
+
