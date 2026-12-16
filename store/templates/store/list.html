@@ -1,13 +1,20 @@
-
 {% extends 'parent/base.html' %}
 {% load store_tags %}
-
+{% load markdown_extras %}
 {% block title %}Products | ShopWave{% endblock %}
 
 {% block content %}
 
 <div class="products-page">
-
+    <a href="{% url 'store:index' %}" class="home-icon" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="22" height="22"
+            fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5 9.5V21h14V9.5"/>
+            <path d="M9 21v-7h6v7"/>
+        </svg>
+    </a>
     <div class="products-header">
         <span class="product-label">OUR COLLECTION</span>
         <h1>Discover Our Products</h1>
@@ -33,7 +40,7 @@
                 </h2>
 
                 <div class="shop-product-description">
-                    {{ product.description|truncatewords:5|markdown }}
+                    {{ product.description|truncatewords:5|markdown_format }}
                 </div>
 
                 <a href="{{ product.get_absolute_url }}"

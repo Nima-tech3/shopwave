@@ -1619,3 +1619,29 @@ ol li span:last-of-type {
     }
 }
 
+.products-header {
+    position: relative;
+}
+
+.home-icon:hover {
+    background: #555;
+    transform: translateY(-3px);
+}
+.home-icon {
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    z-index: 1000;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s ease;
+
+}

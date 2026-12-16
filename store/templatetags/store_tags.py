@@ -1,6 +1,6 @@
 from django import template
 from ..models import Product, Review
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Avg
 from markdown import markdown
 from django.utils.safestring import mark_safe
 
@@ -24,16 +24,18 @@ def get_popular_products():
     return Product.objects.filter(
         status='available'
     ).annotate(
+        average_rating=Avg(
+            'reviews__rating',
+            filter=Q(reviews__is_approved=True)
+        ),
         review_count=Count(
             'reviews',
             filter=Q(reviews__is_approved=True)
         )
     ).filter(
-        review_count__gt=0
-    ).order_by('-review_count')
-
-@register.filter(name="markdown")
-def to_markdown(text):
-    return mark_safe(markdown(text))
+        average_rating__gte=4
+    ).order_by(
+        '-average_rating'
+    )
 
 

@@ -63,7 +63,7 @@
         <div class="home-section-heading">
             <span>CUSTOMER FAVORITES</span>
             <h2>Most Popular Products</h2>
-            <p>The products receiving the most customer reviews.</p>
+            <p>Our highest-rated products, based on customer feedback.</p>
         </div>
 
         <div class="products-grid">
@@ -81,8 +81,9 @@
                     </div>
 
                     <p class="product-review-count">
-                        ★ {{ product.review_count }}
-                        {{ product.review_count|pluralize:"Review,Reviews" }}
+                        ★ {{ product.average_rating|floatformat:1 }}/5
+                        ({{ product.review_count }}
+                        {{ product.review_count|pluralize:"Review,Reviews" }})
                     </p>
 
                     <a href="{% url 'store:product_detail' product.id %}">
