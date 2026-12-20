@@ -265,3 +265,46 @@ def customer_login(request):
 def customer_logout(request):
     logout(request)
     return redirect("store:login")
+
+
+@login_required
+def add_to_wishlist(request, id):
+    product = get_object_or_404(Product, id=id)
+
+    item, created = WishlistItem.objects.get_or_create(
+        user=request.user,
+        product=product
+    )
+
+    if created:
+        messages.success(request, "Product added to wishlist!")
+    else:
+        messages.info(request, "This product is alredy in your wishlist.")
+
+    return redirect("store:product_detail", id=product.id)
+
+@login_required
+def wishlist(request):
+    items = WishlistItem.objects.filter(
+        user = request.user
+    ).select_related("product")
+
+    context = {
+        "items":items
+    }
+    return render(request, "store/wishlist.html", context)
+
+
+@login_required
+def remove_from_wishlist(request, id):
+    item = get_object_or_404(
+        WishlistItem,
+        user=request.user,
+        product_id=id
+    )
+
+    item.delete()
+
+    messages.success(request, "Product removed from wishlist!")
+
+    return redirect("store:wishlist")

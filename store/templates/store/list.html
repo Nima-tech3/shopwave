@@ -15,6 +15,7 @@
             <path d="M9 21v-7h6v7"/>
         </svg>
     </a>
+
     <div class="products-header">
         <span class="product-label">OUR COLLECTION</span>
         <h1>Discover Our Products</h1>
@@ -42,6 +43,16 @@
                 <div class="shop-product-description">
                     {{ product.description|truncatewords:5|markdown_format }}
                 </div>
+
+                <form method="POST"
+                      action="{% url 'store:add_to_wishlist' product.id %}"
+                      class="wishlist-form">
+                    {% csrf_token %}
+                    <button type="submit" class="wishlist-button">
+                        <span class="wishlist-heart">♡</span>
+                        Add to Wishlist
+                    </button>
+                </form>
 
                 <a href="{{ product.get_absolute_url }}"
                    class="shop-product-link">

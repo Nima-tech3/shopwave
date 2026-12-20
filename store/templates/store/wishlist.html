@@ -1,0 +1,87 @@
+{% extends "parent/base.html" %}
+{% block title %}My Wishlist | ShopWave{% endblock %}
+{% block content %}
+
+<div class="wishlist-container">
+
+    <div class="wishlist-header">
+        <div>
+            <h1>My Wishlist</h1>
+            <p>Your favorite products, all in one place.</p>
+        </div>
+
+        <span class="wishlist-count">
+            {{ items|length }} Items
+        </span>
+    </div>
+
+    {% if items %}
+
+        <div class="wishlist-grid">
+
+            {% for item in items %}
+
+                <div class="wishlist-card">
+
+                    <div class="product-info">
+
+                        <div class="product-icon">♡</div>
+
+                        <div>
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p class="product-category">
+                                {{ item.product.category.name }}
+                            </p>
+
+                            <p class="product-price">
+                                €{{ item.product.price }}
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="wishlist-actions">
+
+                        <a href="{{ item.product.get_absolute_url }}"
+                           class="view-btn">
+                            View Product
+                        </a>
+
+                        <form method="POST"
+                              action="{% url 'store:remove_from_wishlist' item.product.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit" class="remove-btn">
+                                Remove
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-wishlist">
+
+            <div class="empty-icon">♡</div>
+
+            <h2>Your wishlist is empty</h2>
+
+            <p>You haven't added any products yet.</p>
+
+            <a href="{% url 'store:product_list' %}" class="shop-btn">
+                Explore Products
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}

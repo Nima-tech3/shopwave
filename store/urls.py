@@ -39,4 +39,11 @@ urlpatterns = [
     path("contact-us", views.contact_view, name="contact-us"),
     path("login/", views.customer_login, name="login"),
     path("logout/", views.customer_logout, name="logout"),
+    path("wishlist/add/<int:id>/", views.add_to_wishlist, name="add_to_wishlist"),
+    path("wishlist/", views.wishlist, name="wishlist"),
+    path(
+        "wishlist/remove/<int:id>/",
+        views.remove_from_wishlist,
+        name="remove_from_wishlist"
+    ),
 ]
