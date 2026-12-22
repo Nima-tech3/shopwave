@@ -1,11 +1,11 @@
 {% extends "parent/base.html" %}
 {% block title %}My Wishlist | ShopWave{% endblock %}
 {% block content %}
-
 <div class="wishlist-container">
 
     <div class="wishlist-header">
         <div>
+            <span class="wishlist-label">YOUR COLLECTION</span>
             <h1>My Wishlist</h1>
             <p>Your favorite products, all in one place.</p>
         </div>
@@ -16,71 +16,57 @@
     </div>
 
     {% if items %}
-
         <div class="wishlist-grid">
-
             {% for item in items %}
+                <article class="wishlist-card">
 
-                <div class="wishlist-card">
+                    <div class="wishlist-product">
+                        <div class="wishlist-product-icon">♡</div>
 
-                    <div class="product-info">
+                        <div class="wishlist-product-details">
+                            <h2>{{ item.product.name }}</h2>
 
-                        <div class="product-icon">♡</div>
-
-                        <div>
-                            <h3>{{ item.product.name }}</h3>
-
-                            <p class="product-category">
+                            <p class="wishlist-category">
                                 {{ item.product.category.name }}
                             </p>
 
-                            <p class="product-price">
-                                €{{ item.product.price }}
+                            <p class="wishlist-price">
+                                ${{ item.product.price }}
                             </p>
                         </div>
-
                     </div>
 
                     <div class="wishlist-actions">
-
                         <a href="{{ item.product.get_absolute_url }}"
-                           class="view-btn">
+                           class="wishlist-action-btn wishlist-view-btn">
                             View Product
                         </a>
 
                         <form method="POST"
                               action="{% url 'store:remove_from_wishlist' item.product.id %}">
                             {% csrf_token %}
-
-                            <button type="submit" class="remove-btn">
+                            <button type="submit"
+                                    class="wishlist-action-btn wishlist-remove-btn">
                                 Remove
                             </button>
                         </form>
-
                     </div>
 
-                </div>
-
+                </article>
             {% endfor %}
-
         </div>
 
     {% else %}
-
         <div class="empty-wishlist">
-
-            <div class="empty-icon">♡</div>
-
+            <div class="empty-wishlist-icon">♡</div>
             <h2>Your wishlist is empty</h2>
-
             <p>You haven't added any products yet.</p>
 
-            <a href="{% url 'store:product_list' %}" class="shop-btn">
+            <a href="{% url 'store:product_list' %}"
+               class="wishlist-action-btn wishlist-shop-btn">
                 Explore Products
             </a>
-
         </div>
-
     {% endif %}
 
 </div>

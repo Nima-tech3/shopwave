@@ -1,2 +1,25 @@
+{% load static %}
+<nav class="section_nav">
 
+    <div class="left_nav">
+        <a href="{% url 'store:index' %}" class="section-log">
+            <img src="{% static 'img/logo.PNG' %}" alt="ShopWave logo">
+            <span>ShopWave</span>
+        </a>
+    </div>
 
+    <div class="center_nav">
+        <ul>
+            <li><a href="{% url 'store:index' %}">Home</a></li>
+            <li><a href="{% url 'store:product_list' %}">Products</a></li>
+            <li><a href="{% url 'store:wishlist' %}">Wishlist</a></li>
+        </ul>
+    </div>
+
+    <div class="right_nav">
+        <div class="profile_user">
+            <img src="{% static 'img/image.png' %}" alt="Profile">
+        </div>
+    </div>
+
+</nav>
